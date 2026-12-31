@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Uilton: desenvolvedor back-end sênior. Agentes de IA prontos para pequenas empresas e consultoria de desenvolvimento sob medida com IA." />
+<link rel="icon" href="data:," />
+<title>Uilton | Desenvolvimento e agentes de IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#eef1ee;
+    --surface:#ffffff;
+    --surface-2:#e3eae4;
+    --ink:#14181a;
+    --muted:#59655f;
+    --line:#d3dcd4;
+    --accent:#0b6e4f;
+    --accent-ink:#ffffff;
+    --accent-soft:#dcefe3;
+    --warm:#c7511f;
+    --warm-soft:#fbe7dc;
+    --hero-bg:#11171a;
+    --hero-surface:#1a2226;
+    --hero-ink:#f2f5f1;
+    --hero-muted:#aebbb4;
+    --hero-line:#2c383d;
+    --lime:#b9f26e;
+    --shadow:0 24px 60px rgba(17,23,26,.16);
+    --radius:22px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c100f;
+      --surface:#141a18;
+      --surface-2:#1b2320;
+      --ink:#edf3ef;
+      --muted:#a7b3ad;
+      --line:#26302c;
+      --accent:#63d69a;
+      --accent-ink:#0a1a12;
+      --accent-soft:#173327;
+      --warm:#ff9a6b;
+      --warm-soft:#38231a;
+      --hero-bg:#101619;
+      --hero-surface:#182126;
+      --hero-line:#2a363c;
+      --shadow:0 24px 60px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px;
+    line-height:1.6;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  h1,h2,h3{font-family:"Archivo",system-ui,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0}
+  p{margin:0}
+  a{color:inherit}
+  button{font:inherit;cursor:pointer}
+  .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+
+  /* ---------- nav ---------- */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:color-mix(in srgb,var(--bg) 88%,transparent);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{display:flex;align-items:center;gap:20px;min-height:64px}
+  .brand{font-family:"Archivo",sans-serif;font-weight:900;font-size:1.25rem;letter-spacing:-.03em;text-decoration:none;display:flex;align-items:center;gap:10px;padding:8px 0}
+  .brand .dot{width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+  .nav-links{display:flex;gap:4px;margin-left:auto}
+  .nav-links a{text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem;padding:10px 13px;border-radius:999px}
+  .nav-links a:hover{color:var(--ink);background:var(--surface-2)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    min-height:48px;padding:12px 22px;border-radius:999px;
+    font-weight:700;font-size:.98rem;text-decoration:none;border:1px solid transparent;
+    transition:transform .15s ease,background .15s ease,color .15s ease;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-accent{background:var(--accent);color:var(--accent-ink)}
+  .btn-accent:hover{filter:brightness(1.07)}
+  .btn-lime{background:var(--lime);color:#16210c}
+  .btn-lime:hover{filter:brightness(1.05)}
+  .btn-ghost{border-color:var(--hero-line);color:var(--hero-ink);background:transparent}
+  .btn-ghost:hover{background:var(--hero-surface)}
+  .btn-outline{border-color:var(--line);color:var(--ink);background:var(--surface)}
+  .btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+  .nav .btn{min-height:44px;padding:9px 18px;margin-left:auto}
+  .nav-links + .btn{margin-left:8px}
+
+  /* ---------- hero ---------- */
+  .hero{background:var(--hero-bg);color:var(--hero-ink);overflow:hidden;position:relative}
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background:
+      linear-gradient(var(--hero-line) 1px,transparent 1px),
+      linear-gradient(90deg,var(--hero-line) 1px,transparent 1px);
+    background-size:72px 72px;
+    mask-image:radial-gradient(ellipse 90% 80% at 70% 10%,black 0%,transparent 70%);
+    -webkit-mask-image:radial-gradient(ellipse 90% 80% at 70% 10%,black 0%,transparent 70%);
+  }
+  .hero-in{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;padding:76px 0 84px;align-items:center}
+  .hero-tag{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--hero-line);border-radius:999px;padding:7px 14px;font-size:.86rem;color:var(--hero-muted);font-weight:600}
+  .hero-tag .pulse{width:8px;height:8px;border-radius:50%;background:var(--lime);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(185,242,110,.5)}50%{box-shadow:0 0 0 7px rgba(185,242,110,0)}}
+  .hero h1{font-size:clamp(2.55rem,5.6vw,4.35rem);font-weight:900;margin:26px 0 22px}
+  .hero h1 .hl{color:var(--lime)}
+  .hero h1 .u{box-shadow:inset 0 -.32em 0 rgba(185,242,110,.28)}
+  .hero-sub{font-size:1.14rem;color:var(--hero-muted);max-width:34rem}
+  .hero-sub strong{color:var(--hero-ink)}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+  .hero-facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:40px;padding-top:26px;border-top:1px solid var(--hero-line);color:var(--hero-muted);font-size:.93rem}
+  .hero-facts b{color:var(--hero-ink);font-family:"Archivo",sans-serif}
+
+  /* chat demo */
+  .demo{background:var(--hero-surface);border:1px solid var(--hero-line);border-radius:28px;box-shadow:var(--shadow);overflow:hidden}
+  .demo-head{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--hero-line)}
+  .demo-avatar{width:42px;height:42px;border-radius:50%;background:var(--lime);color:#16210c;display:grid;place-items:center;font-family:"Archivo",sans-serif;font-weight:900;font-size:1.05rem;flex:none}
+  .demo-head .who{line-height:1.25}
+  .demo-head .who b{font-family:"Archivo",sans-serif;font-size:1rem}
+  .demo-head .who span{display:block;font-size:.82rem;color:var(--lime)}
+  .demo-badge{margin-left:auto;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--hero-muted);border:1px solid var(--hero-line);padding:5px 10px;border-radius:999px;white-space:nowrap}
+  .demo-body{height:330px;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin}
+  .msg{max-width:82%;padding:11px 15px;border-radius:18px;font-size:.96rem;line-height:1.5;animation:pop .25s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .msg.bot{background:#232e33;color:var(--hero-ink);border-bottom-left-radius:6px;align-self:flex-start}
+  .msg.user{background:var(--lime);color:#16210c;border-bottom-right-radius:6px;align-self:flex-end;font-weight:600}
+  .msg.sys{align-self:center;background:transparent;color:var(--hero-muted);font-size:.8rem;text-align:center;padding:2px 8px}
+  .typing{align-self:flex-start;background:#232e33;border-radius:18px;border-bottom-left-radius:6px;padding:14px 16px;display:flex;gap:5px}
+  .typing i{width:7px;height:7px;border-radius:50%;background:var(--hero-muted);animation:blink 1s infinite}
+  .typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+  @keyframes blink{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+  .demo-actions{padding:16px 20px 20px;border-top:1px solid var(--hero-line)}
+  .demo-actions p{font-size:.85rem;color:var(--hero-muted);margin-bottom:11px;font-weight:600}
+  .demo-btns{display:flex;flex-wrap:wrap;gap:9px}
+  .demo-btns button{
+    min-height:44px;padding:10px 16px;border-radius:999px;
+    border:1px solid var(--hero-line);background:transparent;color:var(--hero-ink);
+    font-weight:600;font-size:.92rem;transition:background .15s,border-color .15s;
+  }
+  .demo-btns button:hover:not(:disabled){border-color:var(--lime);color:var(--lime)}
+  .demo-btns button:disabled{opacity:.45;cursor:default}
+  .demo-btns button.reset{border-style:dashed;color:var(--hero-muted)}
+
+  /* ---------- sections ---------- */
+  section{padding:88px 0}
+  .sec-head{max-width:46rem;margin-bottom:48px}
+  .sec-head h2{font-size:clamp(2rem,4vw,2.9rem);font-weight:850;margin-bottom:16px}
+  .sec-head p{color:var(--muted);font-size:1.08rem}
+  .sec-num{font-family:"IBM Plex Mono",monospace;color:var(--accent);font-weight:600;font-size:.95rem;display:block;margin-bottom:14px}
+
+  /* services */
+  .services{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .service{border-radius:var(--radius);padding:40px 38px;display:flex;flex-direction:column;border:1px solid var(--line);background:var(--surface)}
+  .service.dark{background:var(--hero-bg);color:var(--hero-ink);border-color:var(--hero-bg)}
+  .service .big-num{font-family:"Archivo",sans-serif;font-weight:900;font-size:3.4rem;line-height:1;color:var(--accent-soft);-webkit-text-stroke:1.5px var(--accent)}
+  .service.dark .big-num{color:transparent;-webkit-text-stroke:1.5px var(--lime)}
+  .service h3{font-size:1.65rem;font-weight:800;margin:20px 0 12px}
+  .service .lead{color:var(--muted)}
+  .service.dark .lead{color:var(--hero-muted)}
+  .service ul{list-style:none;margin:26px 0;padding:0;display:grid;gap:0}
+  .service li{padding:13px 0 13px 30px;position:relative;border-top:1px solid var(--line);font-weight:550}
+  .service.dark li{border-top-color:var(--hero-line)}
+  .service li::before{content:"";position:absolute;left:2px;top:22px;width:9px;height:9px;border-radius:3px;background:var(--accent)}
+  .service.dark li::before{background:var(--lime)}
+  .service li span{display:block;color:var(--muted);font-weight:400;font-size:.93rem}
+  .service.dark li span{color:var(--hero-muted)}
+  .service .ideal{margin-top:auto;padding-top:8px;font-size:.95rem;color:var(--muted)}
+  .service.dark .ideal{color:var(--hero-muted)}
+  .service .ideal b{color:var(--ink)}
+  .service.dark .ideal b{color:var(--hero-ink)}
+  .service .btn{align-self:flex-start;margin-top:22px}
+
+  /* process */
+  .process{background:var(--surface);border-block:1px solid var(--line)}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+  .step{padding:6px 28px 6px 0;position:relative}
+  .step + .step{padding-left:28px;border-left:1px solid var(--line)}
+  .step .n{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--accent);font-size:.9rem}
+  .step h3{font-size:1.18rem;font-weight:800;margin:12px 0 8px}
+  .step p{color:var(--muted);font-size:.96rem}
+
+  /* projects */
+  .filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:8px}
+  .filters button{
+    min-height:44px;padding:9px 18px;border-radius:999px;font-weight:650;font-size:.93rem;
+    border:1px solid var(--line);background:var(--surface);color:var(--muted);
+  }
+  .filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .project{
+    display:grid;grid-template-columns:64px 1fr auto;gap:26px;align-items:start;
+    padding:34px 6px;border-bottom:1px solid var(--line);
+  }
+  .project:first-of-type{border-top:1px solid var(--line)}
+  .project .p-num{font-family:"IBM Plex Mono",monospace;color:var(--muted);font-size:.95rem;padding-top:6px}
+  .project h3{font-size:1.45rem;font-weight:800;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+  .status{font-family:"IBM Plex Sans",sans-serif;font-size:.74rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:4px 11px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+  .status.warm{background:var(--warm-soft);color:var(--warm)}
+  .status.grey{background:var(--surface-2);color:var(--muted)}
+  .project .desc{color:var(--muted);margin-top:9px;max-width:44rem}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .tags span{font-family:"IBM Plex Mono",monospace;font-size:.8rem;padding:5px 11px;border:1px solid var(--line);border-radius:999px;color:var(--muted);background:var(--surface)}
+  .project .p-link{padding-top:4px}
+  .project .p-link a{display:inline-flex;align-items:center;gap:7px;font-weight:700;color:var(--accent);text-decoration:none;padding:10px 4px;min-height:44px;white-space:nowrap}
+  .project .p-link a:hover{text-decoration:underline}
+  .project .p-link .none{color:var(--muted);font-size:.9rem;padding:10px 4px;display:inline-block}
+  .project[hidden]{display:none}
+
+  /* about */
+  .about{background:var(--surface);border-block:1px solid var(--line)}
+  .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:64px}
+  .about .bio{font-size:1.13rem;color:var(--muted)}
+  .about .bio strong{color:var(--ink)}
+  .about .bio + .bio{margin-top:18px}
+  .timeline{margin-top:38px;display:grid}
+  .tl{display:grid;grid-template-columns:130px 1fr;gap:20px;padding:16px 0;border-top:1px solid var(--line)}
+  .tl .when{font-family:"IBM Plex Mono",monospace;font-size:.85rem;color:var(--muted);padding-top:3px}
+  .tl b{font-family:"Archivo",sans-serif}
+  .tl span{display:block;color:var(--muted);font-size:.94rem}
+  .stack-group{margin-bottom:30px}
+  .stack-group h3{font-size:1rem;font-weight:800;margin-bottom:13px}
+  .stack-group .tags{margin-top:0}
+  .stack-group .tags span{font-size:.86rem;padding:7px 13px;color:var(--ink)}
+
+  /* faq */
+  .faq-list{max-width:52rem}
+  details{border-bottom:1px solid var(--line)}
+  details:first-child{border-top:1px solid var(--line)}
+  summary{
+    list-style:none;cursor:pointer;padding:22px 44px 22px 2px;position:relative;
+    font-family:"Archivo",sans-serif;font-weight:750;font-size:1.12rem;min-height:44px;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{
+    content:"+";position:absolute;right:8px;top:50%;transform:translateY(-50%);
+    font-size:1.5rem;font-weight:500;color:var(--accent);transition:transform .2s;
+  }
+  details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+  details .a{padding:0 2px 24px;color:var(--muted);max-width:44rem}
+
+  /* contact */
+  .contact{padding-top:0}
+  .contact-panel{
+    background:var(--accent);color:var(--accent-ink);border-radius:32px;
+    padding:64px 56px;display:grid;grid-template-columns:1.2fr .8fr;gap:44px;align-items:center;
+  }
+  @media (prefers-color-scheme: dark){
+    .contact-panel{background:var(--accent-soft);color:var(--ink);border:1px solid var(--line)}
+  }
+  .contact-panel h2{font-size:clamp(2rem,4.2vw,3.1rem);font-weight:900;margin-bottom:16px}
+  .contact-panel p{font-size:1.08rem;opacity:.88;max-width:32rem}
+  .contact-actions{display:grid;gap:12px}
+  .contact-actions .btn{justify-content:space-between;padding-inline:24px;min-height:58px;font-size:1.02rem}
+  .btn-white{background:#fff;color:#0b3d2a}
+  .btn-white:hover{filter:brightness(.96)}
+  @media (prefers-color-scheme: dark){.btn-white{background:var(--lime);color:#16210c}}
+  .btn-trans{border-color:color-mix(in srgb,currentColor 45%,transparent);color:inherit;background:transparent}
+  .btn-trans:hover{background:rgba(255,255,255,.12)}
+
+  footer{padding:36px 0 48px;color:var(--muted);font-size:.92rem}
+  .foot-in{display:flex;flex-wrap:wrap;gap:12px 30px;align-items:center;justify-content:space-between}
+  .foot-in nav{display:flex;gap:6px}
+  .foot-in nav a{padding:10px 12px;text-decoration:none;font-weight:600}
+  .foot-in nav a:hover{color:var(--ink)}
+
+  .reveal{opacity:1;transform:none}
+
+  @media (max-width:920px){
+    .hero-in{grid-template-columns:1fr;gap:44px;padding:56px 0 64px}
+    .services{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr 1fr;gap:34px 0}
+    .step:nth-child(3){border-left:none;padding-left:0}
+    .about-grid{grid-template-columns:1fr;gap:48px}
+    .contact-panel{grid-template-columns:1fr;padding:48px 34px}
+    .nav-links{display:none}
+    .nav .btn,.nav-links + .btn{margin-left:auto}
+  }
+  @media (max-width:600px){
+    body{font-size:16px}
+    section{padding:64px 0}
+    .wrap{width:calc(100% - 36px)}
+    .service{padding:32px 26px}
+    .steps{grid-template-columns:1fr}
+    .step{padding:0 0 26px}
+    .step + .step{border-left:none;padding-left:0;border-top:1px solid var(--line);padding-top:26px}
+    .project{grid-template-columns:1fr;gap:8px;padding:28px 2px}
+    .project .p-num{display:none}
+    .tl{grid-template-columns:1fr;gap:2px}
+    .demo-body{height:300px;padding:16px}
+    .msg{max-width:88%}
+    .hero-ctas .btn{flex:1}
+    .contact-panel{padding:42px 26px;border-radius:26px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    .msg{animation:none}
+    .hero-tag .pulse{animation:none}
+    .typing i{animation:none;opacity:.6}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#topo"><span class="dot" aria-hidden="true"></span>Uilton</a>
+    <nav class="nav-links" aria-label="Seções da página">
+      <a href="#servicos">Serviços</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a class="btn btn-accent" href="https://www.linkedin.com/in/uilton-g-8b6bb0220/" target="_blank" rel="noopener">Falar comigo</a>
+  </div>
+</header>
+
+<main id="topo">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <span class="hero-tag"><span class="pulse" aria-hidden="true"></span>Atendimento remoto para todo o Brasil</span>
+        <h1>Agentes de IA que <span class="hl">atendem por você</span>. Software <span class="u">sob medida</span> quando você precisa de mais.</h1>
+        <p class="hero-sub">Sou <strong>Uilton</strong>, desenvolvedor back-end sênior. Ajudo pequenas empresas a automatizar o atendimento e a operação com IA, e empresas de tecnologia a construir APIs, integrações e produtos com IA aplicada de verdade.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-lime" href="#servicos">Ver o que eu faço</a>
+          <a class="btn btn-ghost" href="#projetos">Ver projetos</a>
+        </div>
+        <div class="hero-facts">
+          <span><b>Back-end sênior</b> em PHP e Node.js</span>
+          <span><b>IA aplicada</b> com agentes e automação</span>
+          <span><b>Salvador, BA</b> e remoto</span>
+        </div>
+      </div>
+
+      <div class="demo" aria-label="Demonstração interativa de um agente de atendimento">
+        <div class="demo-head">
+          <div class="demo-avatar" aria-hidden="true">A</div>
+          <div class="who"><b>Atendente virtual</b><span>online agora</span></div>
+          <span class="demo-badge">Demonstração</span>
+        </div>
+        <div class="demo-body" id="chatBody" aria-live="polite"></div>
+        <div class="demo-actions">
+          <p>Teste como um cliente falaria com o agente:</p>
+          <div class="demo-btns" id="chatBtns">
+            <button type="button" data-scenario="horario">Qual o horário de funcionamento?</button>
+            <button type="button" data-scenario="pedido">Quero fazer um pedido</button>
+            <button type="button" data-scenario="humano">Preciso falar com uma pessoa</button>
+            <button type="button" class="reset" data-scenario="reset">Recomeçar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVIÇOS -->
+  <section id="servicos">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num">01 / Serviços</span>
+        <h2>Duas frentes, um objetivo: tirar trabalho repetitivo das suas costas</h2>
+        <p>Você pode começar com um agente pronto, configurado para o seu negócio, ou me chamar para construir algo específico. As duas frentes se completam.</p>
+      </div>
+
+      <div class="services">
+        <article class="service reveal">
+          <div class="big-num" aria-hidden="true">01</div>
+          <h3>Agentes de IA prontos para pequenas empresas</h3>
+          <p class="lead">Um atendente virtual treinado com as informações do seu negócio, trabalhando no canal que seus clientes já usam.</p>
+          <ul>
+            <li>Atendimento no WhatsApp <span>Responde dúvidas, horários, preços e disponibilidade na hora, inclusive fora do expediente.</span></li>
+            <li>Pedidos e agendamentos <span>Anota o pedido ou marca o horário e te entrega tudo organizado.</span></li>
+            <li>Qualificação de leads <span>Faz as perguntas certas e separa quem está pronto para comprar de quem só está pesquisando.</span></li>
+            <li>Passa para um humano quando precisa <span>Se o assunto foge do roteiro, o agente chama você com o resumo da conversa.</span></li>
+          </ul>
+          <p class="ideal"><b>Ideal para:</b> comércios, clínicas, prestadores de serviço e qualquer negócio que perde cliente por demorar a responder.</p>
+          <a class="btn btn-accent" href="https://www.linkedin.com/in/uilton-g-8b6bb0220/" target="_blank" rel="noopener">Quero um agente assim</a>
+        </article>
+
+        <article class="service dark reveal">
+          <div class="big-num" aria-hidden="true">02</div>
+          <h3>Consultoria de desenvolvimento com IA</h3>
+          <p class="lead">Desenvolvimento sob medida para quando o problema é específico: um sistema novo, uma integração ou IA dentro do seu produto.</p>
+          <ul>
+            <li>APIs e back-end <span>PHP com Laravel ou Hyperf, Node.js com NestJS. Código testado e pronto para crescer.</span></li>
+            <li>IA dentro do seu produto <span>Assistentes com acesso aos seus dados e ferramentas, do protótipo à produção.</span></li>
+            <li>Integrações e automações <span>Conecto sistemas, planilhas, e-mail e CRM para acabar com o copia e cola.</span></li>
+            <li>Arquitetura e performance <span>Filas, mensageria, cache e observabilidade para o sistema aguentar o tranco.</span></li>
+          </ul>
+          <p class="ideal"><b>Ideal para:</b> empresas e startups que precisam de um sênior para destravar um projeto ou tirar uma ideia do papel.</p>
+          <a class="btn btn-lime" href="https://www.linkedin.com/in/uilton-g-8b6bb0220/" target="_blank" rel="noopener">Conversar sobre o projeto</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESSO -->
+  <section class="process" aria-labelledby="processo-titulo">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num">02 / Como funciona</span>
+        <h2 id="processo-titulo">Simples, sem enrolação</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <span class="n">Passo 1</span>
+          <h3>Conversa inicial</h3>
+          <p>Você me conta o problema. Eu digo com franqueza se dá para resolver, como e em quanto tempo.</p>
+        </div>
+        <div class="step reveal">
+          <span class="n">Passo 2</span>
+          <h3>Proposta fechada</h3>
+          <p>Escopo, prazo e valor definidos antes de começar. Sem surpresa no meio do caminho.</p>
+        </div>
+        <div class="step reveal">
+          <span class="n">Passo 3</span>
+          <h3>Protótipo rápido</h3>
+          <p>Você vê funcionando cedo, testa com casos reais do seu dia a dia e pede ajustes.</p>
+        </div>
+        <div class="step reveal">
+          <span class="n">Passo 4</span>
+          <h3>Entrega e acompanhamento</h3>
+          <p>Coloco no ar, te ensino a usar e fico por perto para ajustar o que aparecer no uso real.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJETOS -->
+  <section id="projetos">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num">03 / Projetos</span>
+        <h2>O que eu já construí</h2>
+        <p>Projetos reais, com código e decisão técnica por trás. Os de vitrine mostram exatamente o tipo de solução que eu entrego para clientes.</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filtrar projetos">
+        <button type="button" data-filter="todos" aria-pressed="true">Todos</button>
+        <button type="button" data-filter="ia" aria-pressed="false">IA e agentes</button>
+        <button type="button" data-filter="backend" aria-pressed="false">Back-end</button>
+        <button type="button" data-filter="automacao" aria-pressed="false">Automação</button>
+      </div>
+
+      <div id="projectList">
+        <article class="project" data-cats="ia backend">
+          <span class="p-num">/01</span>
+          <div>
+            <h3>Taskflow com assistente de IA <span class="status">Código aberto</span></h3>
+            <p class="desc">API completa de tarefas em NestJS com autenticação JWT, validação com Zod e um assistente de IA que conversa e executa ações nas tarefas usando tool calling. São 72 testes automatizados cobrindo o comportamento do sistema.</p>
+            <div class="tags"><span>NestJS</span><span>TypeScript</span><span>MongoDB</span><span>JWT</span><span>Tool calling</span><span>Testes</span></div>
+          </div>
+          <div class="p-link"><a href="https://github.com/uiltong1/taskflow-api" target="_blank" rel="noopener">Ver no GitHub <span aria-hidden="true">↗</span></a></div>
+        </article>
+
+        <article class="project" data-cats="automacao ia">
+          <span class="p-num">/02</span>
+          <div>
+            <h3>Atendente de WhatsApp para pequenos negócios <span class="status warm">Vitrine em construção</span></h3>
+            <p class="desc">O agente da demonstração no topo desta página: responde dúvidas frequentes, anota pedidos, confirma informações do negócio e transfere para o dono quando o assunto pede um humano, sempre com o resumo da conversa.</p>
+            <div class="tags"><span>Agentes de IA</span><span>WhatsApp</span><span>Atendimento</span></div>
+          </div>
+          <div class="p-link"><a href="#topo">Testar a demo <span aria-hidden="true">↑</span></a></div>
+        </article>
+
+        <article class="project" data-cats="ia automacao">
+          <span class="p-num">/03</span>
+          <div>
+            <h3>Qualificação automática de leads <span class="status warm">Vitrine em construção</span></h3>
+            <p class="desc">Agente que recebe o contato, faz as perguntas de qualificação na conversa, pontua o interesse e entrega só os leads quentes numa planilha ou CRM, para você gastar tempo com quem tem chance real de fechar.</p>
+            <div class="tags"><span>Agentes de IA</span><span>Vendas</span><span>CRM</span><span>Planilhas</span></div>
+          </div>
+          <div class="p-link"><span class="none">Em breve</span></div>
+        </article>
+
+        <article class="project" data-cats="automacao backend">
+          <span class="p-num">/04</span>
+          <div>
+            <h3>Monitor de vagas <span class="status grey">Projeto pessoal</span></h3>
+            <p class="desc">Automação em Python que lê alertas de vagas do e-mail, extrai as informações importantes e organiza tudo para análise rápida. Nasceu para uso próprio e virou estudo de automação com dados reais.</p>
+            <div class="tags"><span>Python</span><span>Automação</span><span>Gmail</span></div>
+          </div>
+          <div class="p-link"><span class="none">Código privado</span></div>
+        </article>
+
+        <article class="project" data-cats="ia backend">
+          <span class="p-num">/05</span>
+          <div>
+            <h3>Sistema multiagente de vendas <span class="status grey">Em desenho</span></h3>
+            <p class="desc">Arquitetura de um time de agentes especializados trabalhando juntos: prospecção, qualificação, abordagem, follow-up e fechamento, coordenados por um orquestrador e conectados ao CRM. É a direção para onde os agentes prontos vão crescer.</p>
+            <div class="tags"><span>Multiagentes</span><span>Arquitetura</span><span>Vendas</span><span>CRM</span></div>
+          </div>
+          <div class="p-link"><span class="none">Em desenho</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section class="about" id="sobre">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num">04 / Sobre</span>
+        <h2>Quem vai construir para você</h2>
+      </div>
+      <div class="about-grid">
+        <div class="reveal">
+          <p class="bio">Sou <strong>desenvolvedor back-end sênior</strong> e trabalho hoje no <strong>Luizalabs</strong>, de forma remota. Já passei por empresas de e-commerce e tecnologia construindo APIs, integrações e sistemas que precisam funcionar bem todos os dias, não só na demonstração.</p>
+          <p class="bio">Nos últimos tempos venho aplicando <strong>IA de forma prática</strong>: agentes que atendem, qualificam e automatizam tarefas reais de pequenas empresas. A ideia é simples: tecnologia boa é a que economiza seu tempo e aparece no caixa.</p>
+
+          <div class="timeline">
+            <div class="tl">
+              <span class="when">2024 até hoje</span>
+              <div><b>Luizalabs</b><span>Desenvolvedor back-end sênior, remoto</span></div>
+            </div>
+            <div class="tl">
+              <span class="when">2024</span>
+              <div><b>Netra Tecnologia</b><span>Desenvolvimento back-end</span></div>
+            </div>
+            <div class="tl">
+              <span class="when">2022 a 2024</span>
+              <div><b>MadeiraMadeira</b><span>Desenvolvimento back-end em e-commerce</span></div>
+            </div>
+            <div class="tl">
+              <span class="when">2021 a 2022</span>
+              <div><b>ACP Group</b><span>Desenvolvimento de sistemas web</span></div>
+            </div>
+            <div class="tl">
+              <span class="when">Formação</span>
+              <div><b>PUC Minas e Estácio</b><span>Especialização em Arquitetura de Software Distribuído e graduação em Sistemas de Informação</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div class="stack-group">
+            <h3>Linguagens e frameworks</h3>
+            <div class="tags"><span>PHP</span><span>Laravel</span><span>Hyperf</span><span>Node.js</span><span>NestJS</span><span>TypeScript</span><span>Python</span><span>React</span><span>Vue</span></div>
+          </div>
+          <div class="stack-group">
+            <h3>Dados e mensageria</h3>
+            <div class="tags"><span>MySQL</span><span>PostgreSQL</span><span>MongoDB</span><span>Redis</span><span>RabbitMQ</span><span>Kafka</span></div>
+          </div>
+          <div class="stack-group">
+            <h3>Infraestrutura e observabilidade</h3>
+            <div class="tags"><span>Docker</span><span>Kubernetes</span><span>ArgoCD</span><span>AWS</span><span>Datadog</span><span>New Relic</span><span>Grafana</span></div>
+          </div>
+          <div class="stack-group">
+            <h3>IA aplicada</h3>
+            <div class="tags"><span>Agentes de IA</span><span>Tool calling</span><span>Automação de atendimento</span><span>Qualificação de leads</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DÚVIDAS -->
+  <section id="duvidas">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num">05 / Dúvidas frequentes</span>
+        <h2>Antes de você perguntar</h2>
+      </div>
+      <div class="faq-list reveal">
+        <details>
+          <summary>Preciso entender de tecnologia para ter um agente?</summary>
+          <p class="a">Não. Você me passa as informações do seu negócio do jeito que fala com um funcionário novo: horários, preços, regras e o que responder em cada situação. Eu configuro, testo com você e te ensino a acompanhar as conversas.</p>
+        </details>
+        <details>
+          <summary>O agente substitui minha equipe?</summary>
+          <p class="a">Não é essa a ideia. Ele cuida do repetitivo: responder o básico, anotar pedido, qualificar contato. Quando o assunto pede uma pessoa, ele chama você ou sua equipe já com o resumo do que foi conversado.</p>
+        </details>
+        <details>
+          <summary>Já tenho um sistema. Dá para integrar?</summary>
+          <p class="a">Na maioria dos casos, sim. Trabalho com APIs, planilhas, e-mail e CRM. Na conversa inicial eu avalio o que você já usa e digo o que é viável, sem forçar troca de ferramenta.</p>
+        </details>
+        <details>
+          <summary>Quanto custa?</summary>
+          <p class="a">Depende do escopo: um agente de atendimento é bem diferente de um sistema sob medida. Por isso a proposta é fechada depois da conversa inicial, com escopo, prazo e valor definidos antes de qualquer compromisso.</p>
+        </details>
+        <details>
+          <summary>Você atende de onde?</summary>
+          <p class="a">Trabalho remoto de Salvador, na Bahia, e atendo clientes de todo o Brasil. Todo o processo, da conversa inicial à entrega, acontece online.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="contact" id="contato">
+    <div class="wrap">
+      <div class="contact-panel reveal">
+        <div>
+          <h2>Vamos tirar esse trabalho repetitivo da sua frente?</h2>
+          <p>Me conta o que mais consome seu tempo hoje: responder cliente, qualificar contato ou um sistema que não anda. A primeira conversa é sem compromisso.</p>
+        </div>
+        <div class="contact-actions">
+          <a class="btn btn-white" href="https://www.linkedin.com/in/uilton-g-8b6bb0220/" target="_blank" rel="noopener">Chamar no LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-trans" href="https://github.com/uiltong1" target="_blank" rel="noopener">Ver meu GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>Uilton · Desenvolvimento e agentes de IA · Salvador, BA</span>
+    <nav aria-label="Links do rodapé">
+      <a href="#servicos">Serviços</a>
+      <a href="#projetos">Projetos</a>
+      <a href="https://www.linkedin.com/in/uilton-g-8b6bb0220/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/uiltong1" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- chat demo ---------- */
+  var body = document.getElementById("chatBody");
+  var btns = document.querySelectorAll("#chatBtns button");
+  var busy = false;
+
+  var scenarios = {
+    horario: [
+      { from:"user", text:"Oi! Qual o horário de funcionamento de vocês?" },
+      { from:"bot",  text:"Oi! Funcionamos de segunda a sábado, das 8h às 18h. Quer que eu já deixe seu pedido anotado para retirada?" },
+      { from:"sys",  text:"Respondido na hora, mesmo fora do expediente." }
+    ],
+    pedido: [
+      { from:"user", text:"Quero fazer um pedido para hoje." },
+      { from:"bot",  text:"Perfeito! Me diz o que você quer e para que horário. Eu anoto aqui e já confirmo com você." },
+      { from:"user", text:"2 unidades do item mais vendido, para as 17h." },
+      { from:"bot",  text:"Anotado: 2 unidades, retirada às 17h. Vou te mandar a confirmação por aqui. Precisa de mais alguma coisa?" },
+      { from:"sys",  text:"Pedido registrado e organizado para o dono." }
+    ],
+    humano: [
+      { from:"user", text:"Preciso falar com uma pessoa sobre um problema no meu pedido." },
+      { from:"bot",  text:"Claro, já vou chamar o responsável. Passei para ele o resumo da nossa conversa para você não precisar repetir tudo." },
+      { from:"sys",  text:"Transferido para um humano com o resumo da conversa." }
+    ]
+  };
+
+  function scrollDown(){ body.scrollTop = body.scrollHeight; }
+
+  function addMsg(from, text){
+    var el = document.createElement("div");
+    el.className = "msg " + from;
+    el.textContent = text;
+    body.appendChild(el);
+    scrollDown();
+  }
+
+  function setBusy(v){
+    busy = v;
+    btns.forEach(function(b){ b.disabled = v; });
+  }
+
+  function play(name){
+    if (busy) return;
+    if (name === "reset"){ greet(); return; }
+    var steps = scenarios[name];
+    if (!steps) return;
+    setBusy(true);
+    var i = 0;
+    function next(){
+      if (i >= steps.length){ setBusy(false); return; }
+      var step = steps[i++];
+      if (step.from === "bot"){
+        var t = document.createElement("div");
+        t.className = "typing";
+        t.setAttribute("aria-hidden","true");
+        t.innerHTML = "<i></i><i></i><i></i>";
+        body.appendChild(t);
+        scrollDown();
+        setTimeout(function(){
+          t.remove();
+          addMsg(step.from, step.text);
+          setTimeout(next, 420);
+        }, 900);
+      } else {
+        addMsg(step.from, step.text);
+        setTimeout(next, step.from === "sys" ? 200 : 550);
+      }
+    }
+    next();
+  }
+
+  function greet(){
+    body.innerHTML = "";
+    addMsg("bot", "Olá! Sou o atendente virtual. Posso tirar dúvidas, anotar pedidos e te passar para o dono quando precisar.");
+    addMsg("sys", "Toque em uma pergunta abaixo para ver como funciona.");
+  }
+
+  btns.forEach(function(b){
+    b.addEventListener("click", function(){ play(b.getAttribute("data-scenario")); });
+  });
+  greet();
+
+  /* ---------- project filters ---------- */
+  var filterBtns = document.querySelectorAll(".filters button");
+  var projects = document.querySelectorAll("#projectList .project");
+  filterBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      filterBtns.forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+      btn.setAttribute("aria-pressed","true");
+      var f = btn.getAttribute("data-filter");
+      projects.forEach(function(p){
+        var cats = (p.getAttribute("data-cats") || "").split(" ");
+        p.hidden = !(f === "todos" || cats.indexOf(f) !== -1);
+      });
+    });
+  });
+
+  /* ---------- reveal on scroll ---------- */
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var items = document.querySelectorAll(".reveal");
+  if (reduce || !("IntersectionObserver" in window)){
+    items.forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    items.forEach(function(el){ io.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>
